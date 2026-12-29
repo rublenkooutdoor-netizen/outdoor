@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Схема руху документів та функцій Відділу</title>
-  <!-- Tailwind CSS -->
+  <title>Схема документообігу та функцій Відділу закупівель</title>
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,7 +29,6 @@
     };
   </script>
   <style>
-    /* Плавні анімації та стилі для друку */
     html {
       scroll-behavior: smooth;
     }
@@ -42,7 +41,7 @@
       color: #0f172a;
     }
 
-    /* Анімація розкриття деталей етапу */
+    /* Анімація розгортання / згортання блоків */
     .stage-body {
       transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.25s ease;
       overflow: hidden;
@@ -62,7 +61,7 @@
       transition: transform 0.25s ease;
     }
 
-    /* Компактний режим */
+    /* Компактний режим відображення */
     body.compact-mode .stage-detail {
       display: none;
     }
@@ -82,7 +81,7 @@
 
     .flow-line {
       width: 2.5px;
-      height: 28px;
+      height: 26px;
       background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
       border-radius: 9999px;
     }
@@ -96,7 +95,7 @@
       margin-top: -1px;
     }
 
-    /* Акцентна анімація при кліку / наведенні */
+    /* Плавний ефект підсвічування при наведенні */
     .stage-card {
       transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease;
     }
@@ -137,10 +136,6 @@
         margin-top: 0.875rem !important;
       }
 
-      .flow-line {
-        height: 16px;
-      }
-
       .print-container {
         max-width: 100% !important;
         padding: 0 !important;
@@ -149,11 +144,10 @@
   </style>
 </head>
 <body class="min-h-screen antialiased">
-  <!-- Головний контейнер -->
-  <div class="print-container max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+  <div class="print-container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
 
-    <!-- Верхня панель / Заголовок -->
-    <header class="bg-white/95 backdrop-blur rounded-2xl border border-slate-200 shadow-card p-5 sm:p-7 mb-8">
+    <!-- ================= ВЕРХНЯ ПАНЕЛЬ / ЗАГОЛОВОК ================= -->
+    <header class="bg-white/95 backdrop-blur rounded-2xl border border-slate-200 shadow-card p-5 sm:p-7 mb-7">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold tracking-wide uppercase mb-2.5 border border-indigo-100">
@@ -163,10 +157,10 @@
             Організаційна блок-схема
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Рух документів і функції Відділу
+            Схема документообігу та функцій Відділу закупівель
           </h1>
           <p class="text-sm sm:text-base text-slate-500 mt-1">
-            Повний цикл: від ініціювання потреби до реєстрів, звітності та меж відповідальності
+            Два вхідні контури (Планування vs Пожежні справи) → єдиний процес виконання, супроводу та контролю
           </p>
         </div>
 
@@ -206,96 +200,48 @@
         </div>
       </div>
 
-      <!-- Легенда кольорів етапів -->
+      <!-- Легенда -->
       <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600">
         <span class="inline-flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span> Старт / Ініціатор
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Планування (системний контур)
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Вхідний контроль
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Пожежні справи (оперативний контур)
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Аналіз ринку та ціни
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Аналіз ринку та ціни
         </span>
         <span class="inline-flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Супровід договорів і поставок
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Повернення / Уточнення
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Реєстри та звітність
         </span>
         <span class="inline-flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Межа відповідальності
         </span>
         <span class="no-print ml-auto text-slate-400 hidden sm:inline">
-          Клікніть по картці, щоб згорнути або розгорнути етап
+          Клікніть по заголовку етапу, щоб згорнути або розгорнути
         </span>
       </div>
     </header>
 
-    <!-- ОСНОВНИЙ ПОТІК БЛОК-СХЕМИ -->
     <main class="flex flex-col items-stretch">
 
-      <!-- ================= СТАРТ: ПІДРОЗДІЛ-ІНІЦІАТОР ================= -->
-      <section
-        class="stage-card bg-white rounded-2xl border-2 border-slate-300 shadow-card hover:shadow-card-hover p-5 sm:p-6 cursor-pointer"
-        onclick="toggleStage(this)"
-      >
-        <div class="flex items-start justify-between gap-3">
+      <!-- ================= ЄДИНИЙ ВХІДНИЙ БЛОК: ДВІ КОЛОНКИ (ПЛАНУВАННЯ | ПОЖЕЖНІ СПРАВИ) ================= -->
+      <section class="stage-card bg-white rounded-2xl border-2 border-slate-200 shadow-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 cursor-pointer" onclick="toggleStage(this.closest('.stage-card'))">
           <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-slate-800 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-              </svg>
-            </div>
-            <div>
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-slate-500">Старт процесу</span>
-              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Підрозділ-ініціатор</h2>
-            </div>
-          </div>
-          <svg class="chevron-icon w-5 h-5 text-slate-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
-
-        <div class="stage-body stage-detail mt-4 max-h-96">
-          <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-700">
-            <li class="flex items-start gap-2.5 bg-slate-50 rounded-xl p-3 border border-slate-100">
-              <span class="mt-0.5 w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
-              <span class="flex-1">
-                Визначає потребу: <strong>номенклатура, обсяг, характеристики</strong>
-              </span>
-              <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-200 text-slate-800">п. 4</span>
-            </li>
-            <li class="flex items-start gap-2.5 bg-slate-50 rounded-xl p-3 border border-slate-100">
-              <span class="mt-0.5 w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
-              <span class="flex-1">
-                Подає <strong>заявку / службову записку</strong> до Відділу
-              </span>
-              <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-200 text-slate-800">п. 1, 5, 9*</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- СТРІЛКА -->
-      <div class="flow-connector" aria-hidden="true">
-        <div class="flow-line"></div>
-        <div class="flow-arrow"></div>
-      </div>
-
-      <!-- ================= ЕТАП 1: ПРИЙОМ І ПЕРЕВІРКА ЗАЯВОК ================= -->
-      <section
-        class="stage-card bg-white rounded-2xl border-2 border-blue-200 hover:border-blue-400 shadow-card hover:shadow-card-hover p-5 sm:p-6 cursor-pointer"
-        onclick="toggleStage(this)"
-      >
-        <div class="flex items-start justify-between gap-3">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm font-extrabold text-lg">
+            <div class="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm font-extrabold text-lg">
               1
             </div>
             <div>
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600">Етап 1 • Вхідний контроль</span>
-              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Прийом і перевірка заявок</h2>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Етап 1 • Вхідний контур (два паралельні потоки)
+              </span>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                Формування потреби: Планування та Пожежні справи
+              </h2>
             </div>
           </div>
           <svg class="chevron-icon w-5 h-5 text-slate-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -303,79 +249,217 @@
           </svg>
         </div>
 
-        <div class="stage-body stage-detail mt-4 max-h-[600px]">
-          <div class="flex items-start gap-2.5 bg-blue-50/70 rounded-xl p-3.5 border border-blue-100 text-sm sm:text-[15px] text-slate-800">
-            <svg class="w-5 h-5 text-blue-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span class="flex-1">
-              Перевірка <strong>комплектності</strong>, <strong>погодження керівника</strong> та <strong>достатності даних</strong> для опрацювання
-            </span>
-            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">п. 10</span>
-          </div>
+        <div class="stage-body stage-detail mt-5 max-h-[1600px]">
+          <!-- Сітка 2 рівні колонки на десктопі -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
 
-          <!-- Розгалуження: Неповна? / Ок! -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4">
-            <!-- Гілка 1: Неповна? -->
-            <div class="rounded-xl border border-amber-200 bg-amber-50/80 p-4 flex flex-col justify-between">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-                  </svg>
-                  Неповна?
-                </span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-200/80 text-amber-900">п. 10</span>
+            <!-- ЛІВА КОЛОНКА: ПЛАНУВАННЯ (Системний контур) -->
+            <div class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <!-- Заголовок колонки -->
+                <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-indigo-200/80">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="text-base font-extrabold text-indigo-950 tracking-tight">ПЛАНУВАННЯ</h3>
+                      <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">Системний контур • Рік / квартал</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold shrink-0">
+                    Заздалегідь
+                  </span>
+                </div>
+
+                <!-- Пункти планування -->
+                <div class="space-y-2.5">
+                  <div class="bg-white rounded-xl border border-indigo-100 p-3.5 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="w-5 h-5 rounded-md bg-indigo-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0">1</span>
+                      <h4 class="text-sm font-bold text-slate-900">Підрозділ-ініціатор</h4>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pl-7">
+                      Річний / квартальний <strong>прогноз потреб</strong>: номенклатура, обсяг, технічні характеристики, очікувані строки.
+                    </p>
+                  </div>
+
+                  <div class="bg-white rounded-xl border border-indigo-100 p-3.5 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="w-5 h-5 rounded-md bg-indigo-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0">2</span>
+                      <h4 class="text-sm font-bold text-slate-900">Склад / МВО</h4>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pl-7">
+                      Перевірка <strong>наявних залишків</strong> на складах, щоб не дублювати закупівлі того, що вже є в наявності.
+                    </p>
+                  </div>
+
+                  <div class="bg-white rounded-xl border border-indigo-100 p-3.5 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="w-5 h-5 rounded-md bg-indigo-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
+                      <h4 class="text-sm font-bold text-slate-900">Фінанси / Бухгалтерія</h4>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pl-7">
+                      <strong>Бюджетні ліміти</strong>, статті витрат, КЕКВ / ЦФВ та підтвердження джерел фінансування.
+                    </p>
+                  </div>
+
+                  <div class="bg-white rounded-xl border border-indigo-100 p-3.5 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="w-5 h-5 rounded-md bg-indigo-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0">4</span>
+                      <h4 class="text-sm font-bold text-slate-900">Визначення коду ДК 021:2015 та процедури</h4>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pl-7">
+                      Юристи / уповноважені особи: порогові суми, прямий договір чи торги, коректна класифікація ТМЦ (без плутанини в категоріях).
+                    </p>
+                  </div>
+                </div>
               </div>
-              <p class="text-sm text-amber-950 leading-relaxed">
-                <strong>Повернення на уточнення</strong> підрозділу-ініціатору (<em>без самостійної зміни суті заявки</em>, номенклатури, кількості чи характеристик).
-              </p>
+
+              <!-- Підсумковий блок всередині лівої колонки -->
+              <div class="mt-4 pt-2">
+                <div class="flex flex-col items-center mb-2 text-indigo-500">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                  </svg>
+                </div>
+                <div class="rounded-xl bg-indigo-600 text-white p-4 shadow-sm">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-200 mb-0.5">Результат планування</div>
+                  <p class="text-sm sm:text-[15px] font-bold leading-snug">
+                    Формування та затвердження Зведеного плану закупівель / МТЗ
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <!-- Гілка 2: Ок! -->
-            <div class="rounded-xl border border-emerald-200 bg-emerald-50/80 p-4 flex flex-col justify-between">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Ок! Узагальнення
-                </span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-200/80 text-emerald-900">п. 5, 11</span>
+            <!-- ПРАВА КОЛОНКА: ПОЖЕЖНІ СПРАВИ (Оперативний контур) -->
+            <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/45 p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <!-- Заголовок колонки -->
+                <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-amber-200/90">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="text-base font-extrabold text-amber-950 tracking-tight">ПОЖЕЖНІ СПРАВИ</h3>
+                      <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Оперативний контур • Термінові заявки</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold shrink-0">
+                    «На вчора»
+                  </span>
+                </div>
+
+                <!-- Пункти оперативної роботи -->
+                <div class="space-y-2.5">
+                  <div class="bg-white rounded-xl border border-amber-200/80 p-3.5 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-md bg-amber-500 text-white flex items-center justify-center text-[11px] font-bold shrink-0">1</span>
+                        <h4 class="text-sm font-bold text-slate-900">Разова заявка / службова записка</h4>
+                      </div>
+                      <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-900">п. 1, 5, 9*</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pl-7">
+                      Позапланове термінове звернення від підрозділу-ініціатора з описом потреби.
+                    </p>
+                  </div>
+
+                  <div class="bg-white rounded-xl border border-amber-200/80 p-3.5 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-md bg-amber-500 text-white flex items-center justify-center text-[11px] font-bold shrink-0">2</span>
+                        <h4 class="text-sm font-bold text-slate-900">Вхідний контроль заявки</h4>
+                      </div>
+                      <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-900">п. 10</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pl-7 mb-2.5">
+                      Перевірка комплектності, погодження керівника та достатності даних для роботи.
+                    </p>
+
+                    <!-- Вкладене розгалуження: Неповна / Ок -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-0 sm:pl-7">
+                      <div class="rounded-lg bg-rose-50 border border-rose-200 p-2.5">
+                        <span class="inline-block text-[11px] font-bold text-rose-700 mb-0.5">Неповна?</span>
+                        <p class="text-xs text-rose-950 leading-snug">
+                          Повернення на уточнення (без зміни суті заявки).
+                        </p>
+                      </div>
+                      <div class="rounded-lg bg-emerald-50 border border-emerald-200 p-2.5">
+                        <span class="inline-block text-[11px] font-bold text-emerald-700 mb-0.5">Ок! Узагальнення</span>
+                        <p class="text-xs text-emerald-950 leading-snug">
+                          Єдина службова записка <strong class="whitespace-nowrap">(п. 5)</strong> та реєстр потреб <strong class="whitespace-nowrap">(п. 11)</strong>.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <ul class="text-sm text-emerald-950 space-y-1.5">
-                <li class="flex items-center justify-between gap-2">
-                  <span>• <strong>Єдина службова записка</strong> про загальну потребу</span>
-                  <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-emerald-200/70 text-emerald-900 shrink-0">п. 5</span>
-                </li>
-                <li class="flex items-center justify-between gap-2">
-                  <span>• <strong>Зведені плани / реєстри потреб</strong> для керівництва</span>
-                  <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-emerald-200/70 text-emerald-900 shrink-0">п. 11</span>
-                </li>
-              </ul>
+
+              <!-- Підсумковий блок всередині правої колонки -->
+              <div class="mt-4 pt-2">
+                <div class="flex flex-col items-center mb-2 text-amber-500">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                  </svg>
+                </div>
+                <div class="rounded-xl bg-amber-500 text-white p-4 shadow-sm">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-amber-100 mb-0.5">Результат вхідного контролю</div>
+                  <p class="text-sm sm:text-[15px] font-bold leading-snug">
+                    Експрес-обробка / позаплановий вихід на дослідження ринку та термінове погодження з керівництвом
+                  </p>
+                </div>
+              </div>
             </div>
+
           </div>
         </div>
       </section>
 
-      <!-- СТРІЛКА -->
-      <div class="flow-connector" aria-hidden="true">
-        <div class="flow-line"></div>
-        <div class="flow-arrow"></div>
+      <!-- ================= ВІЗУАЛЬНЕ ЗЛИТТЯ ДВОХ ПОТОКІВ ================= -->
+      <div class="my-2" aria-hidden="true">
+        <!-- Десктопна лінія злиття -->
+        <div class="hidden lg:flex flex-col items-center">
+          <div class="w-full max-w-2xl grid grid-cols-2">
+            <div class="flex justify-center">
+              <div class="w-0.5 h-6 bg-indigo-400"></div>
+            </div>
+            <div class="flex justify-center">
+              <div class="w-0.5 h-6 bg-amber-400"></div>
+            </div>
+          </div>
+          <div class="w-1/2 max-w-md h-0.5 bg-gradient-to-r from-indigo-400 via-slate-500 to-amber-400 rounded-full"></div>
+          <div class="w-0.5 h-5 bg-slate-500"></div>
+          <div class="flow-arrow !border-t-slate-500"></div>
+        </div>
+
+        <!-- Мобільна стрілка -->
+        <div class="flex lg:hidden flow-connector">
+          <div class="flow-line"></div>
+          <div class="flow-arrow"></div>
+        </div>
+
+        <div class="flex justify-center -mt-1 mb-2">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-800 text-white text-[11px] sm:text-xs font-semibold shadow-sm">
+            Єдиний конвеєр виконання (Етапи 2–4)
+          </span>
+        </div>
       </div>
 
       <!-- ================= ЕТАП 2: ДОСЛІДЖЕННЯ РИНКУ ТА ОБҐРУНТУВАННЯ ЦІНИ ================= -->
-      <section
-        class="stage-card bg-white rounded-2xl border-2 border-indigo-200 hover:border-indigo-400 shadow-card hover:shadow-card-hover p-5 sm:p-6 cursor-pointer"
-        onclick="toggleStage(this)"
-      >
-        <div class="flex items-start justify-between gap-3">
+      <section class="stage-card bg-white rounded-2xl border-2 border-blue-200 hover:border-blue-400 shadow-card hover:shadow-card-hover p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 cursor-pointer" onclick="toggleStage(this.closest('.stage-card'))">
           <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm font-extrabold text-lg">
+            <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm font-extrabold text-lg">
               2
             </div>
             <div>
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-indigo-600">Етап 2 • Аналітика та вартість</span>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600">Етап 2 • Аналітика та вартість</span>
               <h2 class="text-lg sm:text-xl font-bold text-slate-900">Дослідження ринку та обґрунтування ціни</h2>
             </div>
           </div>
@@ -385,43 +469,43 @@
         </div>
 
         <div class="stage-body stage-detail mt-4 max-h-[700px] space-y-2.5">
-          <div class="flex items-start gap-2.5 bg-indigo-50/50 rounded-xl p-3 border border-indigo-100 text-sm sm:text-[15px] text-slate-700">
-            <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+          <div class="flex items-start gap-2.5 bg-blue-50/60 rounded-xl p-3 border border-blue-100 text-sm sm:text-[15px] text-slate-700">
+            <span class="mt-2 w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
             <span class="flex-1">Пошук цін у відкритих джерелах, каталогах, прайсах та комерційних пропозиціях</span>
-            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-100 text-indigo-800">п. 2</span>
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">п. 2</span>
           </div>
 
-          <div class="flex items-start gap-2.5 bg-indigo-50/50 rounded-xl p-3 border border-indigo-100 text-sm sm:text-[15px] text-slate-700">
-            <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+          <div class="flex items-start gap-2.5 bg-blue-50/60 rounded-xl p-3 border border-blue-100 text-sm sm:text-[15px] text-slate-700">
+            <span class="mt-2 w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
             <span class="flex-1">За дорученням керівництва: запити цінової інформації <em class="text-slate-500">(не є запрошенням до тендера)</em></span>
-            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-100 text-indigo-800">п. 3</span>
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">п. 3</span>
           </div>
 
-          <div class="flex items-start gap-2.5 bg-indigo-50/50 rounded-xl p-3 border border-indigo-100 text-sm sm:text-[15px] text-slate-700">
-            <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+          <div class="flex items-start gap-2.5 bg-blue-50/60 rounded-xl p-3 border border-blue-100 text-sm sm:text-[15px] text-slate-700">
+            <span class="mt-2 w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
             <span class="flex-1">Перевірка зіставності цін (характеристики, од. виміру, обсяг, оплата, строки, доставка, податки)</span>
-            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-100 text-indigo-800">п. 4</span>
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">п. 4</span>
           </div>
 
-          <div class="flex items-start gap-2.5 bg-indigo-50/50 rounded-xl p-3 border border-indigo-100 text-sm sm:text-[15px] text-slate-700">
-            <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
-            <span class="flex-1">Підготовка розрахунків та аналітичних матеріалів для очікуваної вартості / прямих договорів</span>
-            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-100 text-indigo-800">п. 6</span>
+          <div class="flex items-start gap-2.5 bg-blue-50/60 rounded-xl p-3 border border-blue-100 text-sm sm:text-[15px] text-slate-700">
+            <span class="mt-2 w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
+            <span class="flex-1">Підготовка розрахунків для очікуваної вартості / прямих договорів</span>
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">п. 6</span>
           </div>
 
           <!-- Результат етапу 2 -->
-          <div class="mt-3 rounded-xl bg-indigo-600 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+          <div class="mt-3 rounded-xl bg-blue-600 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
             <div class="flex items-start sm:items-center gap-2.5">
               <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider shrink-0">Результат</span>
               <span class="text-sm sm:text-[15px] font-semibold">Подання керівництву / уповноваженим особам для прийняття рішень</span>
             </div>
-            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-white text-indigo-700 self-start sm:self-center">п. 6, 11</span>
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-white text-blue-700 self-start sm:self-center">п. 6, 11</span>
           </div>
         </div>
       </section>
 
-      <!-- СТРІЛКА З ПРОМІЖНИМ МАРКЕРОМ -->
-      <div class="flow-connector my-2">
+      <!-- СТРІЛКА -->
+      <div class="flow-connector my-1.5">
         <div class="flow-line !h-5"></div>
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm">
           <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -434,11 +518,8 @@
       </div>
 
       <!-- ================= ЕТАП 3: СУПРОВІД ЧИННИХ ДОГОВОРІВ ТА ПОСТАВОК ================= -->
-      <section
-        class="stage-card bg-white rounded-2xl border-2 border-emerald-200 hover:border-emerald-400 shadow-card hover:shadow-card-hover p-5 sm:p-6 cursor-pointer"
-        onclick="toggleStage(this)"
-      >
-        <div class="flex items-start justify-between gap-3">
+      <section class="stage-card bg-white rounded-2xl border-2 border-emerald-200 hover:border-emerald-400 shadow-card hover:shadow-card-hover p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 cursor-pointer" onclick="toggleStage(this.closest('.stage-card'))">
           <div class="flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm font-extrabold text-lg">
               3
@@ -454,10 +535,8 @@
         </div>
 
         <div class="stage-body stage-detail mt-4 max-h-[700px]">
-          <!-- Два паралельні блоки поруч на десктопі -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-            <!-- Блок А: Організація поставок (МТЗ) -->
+            <!-- А) Організація поставок (МТЗ) -->
             <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 flex flex-col gap-3">
               <div class="flex items-center gap-2 pb-2.5 border-b border-emerald-200/70">
                 <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-extrabold">А</span>
@@ -469,7 +548,7 @@
                   <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-800">п. 12</span>
                 </li>
                 <li class="flex items-start justify-between gap-2">
-                  <span>• Координація дати, місця, черговості та обсягів поставки з постачальником</span>
+                  <span>• Координація дати, місця, черговості та обсягів поставки</span>
                   <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-800">п. 13</span>
                 </li>
                 <li class="flex items-start justify-between gap-2">
@@ -479,7 +558,7 @@
               </ul>
             </div>
 
-            <!-- Блок Б: Моніторинг цін за чинними договорами -->
+            <!-- Б) Моніторинг цін за чинними договорами -->
             <div class="rounded-xl border border-teal-200 bg-teal-50/50 p-4 flex flex-col gap-3">
               <div class="flex items-center gap-2 pb-2.5 border-b border-teal-200/70">
                 <span class="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center text-xs font-extrabold">Б</span>
@@ -501,7 +580,6 @@
                 </li>
               </ul>
             </div>
-
           </div>
         </div>
       </section>
@@ -513,11 +591,8 @@
       </div>
 
       <!-- ================= ЕТАП 4: ФІКСАЦІЯ, РЕЄСТРИ ТА ЗВІТНІСТЬ ================= -->
-      <section
-        class="stage-card bg-white rounded-2xl border-2 border-sky-200 hover:border-sky-400 shadow-card hover:shadow-card-hover p-5 sm:p-6 cursor-pointer"
-        onclick="toggleStage(this)"
-      >
-        <div class="flex items-start justify-between gap-3">
+      <section class="stage-card bg-white rounded-2xl border-2 border-sky-200 hover:border-sky-400 shadow-card hover:shadow-card-hover p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 cursor-pointer" onclick="toggleStage(this.closest('.stage-card'))">
           <div class="flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm font-extrabold text-lg">
               4
@@ -558,8 +633,8 @@
         </div>
       </section>
 
-      <!-- ================= ОКРЕМИЙ БЛОК: МЕЖА ВІДПОВІДАЛЬНОСТІ ================= -->
-      <section class="limit-card mt-8 rounded-2xl border-2 border-rose-200 bg-rose-50/70 p-5 sm:p-6 shadow-sm">
+      <!-- ================= МЕЖА ВІДПОВІДАЛЬНОСТІ ================= -->
+      <section class="limit-card mt-8 rounded-2xl border-2 border-rose-200 bg-rose-50/75 p-5 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0">
@@ -568,18 +643,18 @@
               </svg>
             </div>
             <h2 class="text-base sm:text-lg font-bold text-rose-950 uppercase tracking-wide">
-              Межа відповідальності
+              Межа відповідальності Відділу
             </h2>
           </div>
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-200/80 text-rose-900">п. 15</span>
         </div>
 
         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-[15px] text-rose-950">
-          <li class="flex items-start gap-2.5 bg-white/80 rounded-xl p-3.5 border border-rose-200/80">
+          <li class="flex items-start gap-2.5 bg-white/85 rounded-xl p-3.5 border border-rose-200/80">
             <span class="text-rose-600 font-extrabold text-base leading-none mt-0.5">✗</span>
             <span><strong>НЕ приймає ТМЦ</strong> (замість визначених комісій чи матеріально відповідальних осіб)</span>
           </li>
-          <li class="flex items-start gap-2.5 bg-white/80 rounded-xl p-3.5 border border-rose-200/80">
+          <li class="flex items-start gap-2.5 bg-white/85 rounded-xl p-3.5 border border-rose-200/80">
             <span class="text-rose-600 font-extrabold text-base leading-none mt-0.5">✗</span>
             <span><strong>НЕ веде бухоблік</strong>, НЕ оприбутковує, НЕ списує, НЕ інвентаризує майно</span>
           </li>
@@ -587,7 +662,7 @@
       </section>
     </main>
 
-    <!-- ФУТЕР / ПРИМІТКА -->
+    <!-- ФУТЕР -->
     <footer class="mt-6 text-center text-xs sm:text-sm text-slate-500 px-2">
       <p class="inline-flex items-center gap-1.5 bg-white/80 border border-slate-200 rounded-full px-4 py-1.5">
         <span class="font-bold text-slate-700">Примітка:</span>
@@ -596,7 +671,7 @@
     </footer>
   </div>
 
-  <!-- Невеликий скрипт для інтерактивності -->
+  <!-- Інтерактивність -->
   <script>
     /**
      * Перемикання між детальним та компактним виглядом схеми
@@ -626,6 +701,7 @@
      * @param {HTMLElement} card
      */
     function toggleStage(card) {
+      if (!card) return;
       if (document.body.classList.contains('compact-mode')) {
         setViewMode('detailed');
         return;
