@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Схема документообігу та функцій Відділу закупівель</title>
+  <title>Схема документообігу та функцій Відділу закупівель (МТЗ)</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -157,10 +157,10 @@
             Організаційна блок-схема
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Схема документообігу та функцій Відділу закупівель
+            Схема документообігу та функцій Відділу закупівель (МТЗ)
           </h1>
           <p class="text-sm sm:text-base text-slate-500 mt-1">
-            Два вхідні контури (Планування vs Пожежні справи) → єдиний процес виконання, супроводу та контролю
+            Два вхідні контури (Планування vs Пожежні справи) → ринок → тендер і договір → супровід і звітність
           </p>
         </div>
 
@@ -210,6 +210,9 @@
         </span>
         <span class="inline-flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Аналіз ринку та ціни
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span> Тендер і укладання договору
         </span>
         <span class="inline-flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Супровід договорів і поставок
@@ -398,6 +401,20 @@
                       </div>
                     </div>
                   </div>
+
+                  <!-- Новий пункт: визначення коду ДК 021:2015 та типу процедури для пожежних справ -->
+                  <div class="bg-white rounded-xl border border-amber-200/80 p-3.5 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-md bg-amber-500 text-white flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
+                        <h4 class="text-sm font-bold text-slate-900">Визначення коду ДК 021:2015 та типу процедури</h4>
+                      </div>
+                      <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-900">Prozorro</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pl-7">
+                      Прямий договір / запит ціни / спрощена чи відкриті торги — щоб уникнути помилок класифікації (на кшталт СББ-500).
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -446,7 +463,7 @@
 
         <div class="flex justify-center -mt-1 mb-2">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-800 text-white text-[11px] sm:text-xs font-semibold shadow-sm">
-            Єдиний конвеєр виконання (Етапи 2–4)
+            Єдиний конвеєр виконання (Етапи 2–5)
           </span>
         </div>
       </div>
@@ -483,14 +500,16 @@
 
           <div class="flex items-start gap-2.5 bg-blue-50/60 rounded-xl p-3 border border-blue-100 text-sm sm:text-[15px] text-slate-700">
             <span class="mt-2 w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
-            <span class="flex-1">Перевірка зіставності цін (характеристики, од. виміру, обсяг, оплата, строки, доставка, податки)</span>
-            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">п. 4</span>
-          </div>
-
-          <div class="flex items-start gap-2.5 bg-blue-50/60 rounded-xl p-3 border border-blue-100 text-sm sm:text-[15px] text-slate-700">
-            <span class="mt-2 w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
-            <span class="flex-1">Підготовка розрахунків для очікуваної вартості / прямих договорів</span>
-            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">п. 6</span>
+            <div class="flex-1">
+              <div class="font-bold text-slate-900">Приведення цін до єдиної бази та розрахунок очікуваної вартості</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                Зіставлення пропозицій за однаковими умовами (характеристики, од. виміру, обсяг, оплата, строки, доставка, податки) → формування підсумкового розрахунку для тендера або прямого договору.
+              </p>
+            </div>
+            <div class="shrink-0 flex flex-wrap justify-end gap-1">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">п. 4</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">п. 6</span>
+            </div>
           </div>
 
           <!-- Результат етапу 2 -->
@@ -590,16 +609,166 @@
         <div class="flow-arrow"></div>
       </div>
 
-      <!-- ================= ЕТАП 4: ФІКСАЦІЯ, РЕЄСТРИ ТА ЗВІТНІСТЬ ================= -->
-      <section class="stage-card bg-white rounded-2xl border-2 border-sky-200 hover:border-sky-400 shadow-card hover:shadow-card-hover p-5 sm:p-6">
+      <!-- ================= НОВИЙ ЕТАП 3: ТЕНДЕР (ПРОЦЕДУРА ЗАКУПІВЛІ) ТА УКЛАДАННЯ ДОГОВОРУ ================= -->
+      <section class="stage-card bg-white rounded-2xl border-2 border-violet-200 hover:border-violet-400 shadow-card hover:shadow-card-hover p-5 sm:p-6">
         <div class="flex items-start justify-between gap-3 cursor-pointer" onclick="toggleStage(this.closest('.stage-card'))">
           <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm font-extrabold text-lg">
+            <div class="w-11 h-11 rounded-xl bg-violet-600 text-white flex items-center justify-center shrink-0 shadow-sm font-extrabold text-lg">
+              3
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-violet-600">Етап 3 • Prozorro / ЕСЗ та контрактація</span>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Тендерні та допорогові закупівлі → Укладання договору</h2>
+            </div>
+          </div>
+          <svg class="chevron-icon w-5 h-5 text-slate-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
+        <div class="stage-body stage-detail mt-4 max-h-[1400px]">
+          <!-- Два паралельні треки -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            <!-- ЛІВИЙ ТРЕК: Тендерні закупівлі (понадпорогові / конкурентні) -->
+            <div class="rounded-xl border-2 border-violet-200 bg-violet-50/50 p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-violet-200/80">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-violet-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0">А</span>
+                  <div>
+                    <h3 class="text-sm sm:text-base font-bold text-violet-950 leading-tight">Тендерні закупівлі</h3>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-violet-600">Зона Тендерного відділу / УО</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 text-[11px] font-bold shrink-0">Prozorro</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5 bg-white/90 rounded-lg p-2.5 border border-violet-100">
+                  <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">1</span>
+                  <span><strong>Наш відділ:</strong> передає пакет вхідних даних (розрахунок очікуваної вартості, нормалізовані КП, код ДК 021:2015) та надає ринкові дані на запит</span>
+                </li>
+                <li class="flex items-start gap-2.5 bg-white/90 rounded-lg p-2.5 border border-violet-100">
+                  <span class="w-5 h-5 rounded-md bg-violet-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">2</span>
+                  <span><strong>Тендерний відділ / УО:</strong> готує тендерну документацію (ТД) та техвимоги (з ініціатором)</span>
+                </li>
+                <li class="flex items-start gap-2.5 bg-white/90 rounded-lg p-2.5 border border-violet-100">
+                  <span class="w-5 h-5 rounded-md bg-violet-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">3</span>
+                  <span><strong>Тендерний відділ / УО:</strong> оприлюднює в Prozorro / ЕСЗ, проводить аукціон / кваліфікацію, розглядає запитання й оскарження</span>
+                </li>
+                <li class="flex items-start gap-2.5 bg-white/90 rounded-lg p-2.5 border border-violet-100">
+                  <span class="w-5 h-5 rounded-md bg-violet-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">4</span>
+                  <span><strong>Тендерний відділ / УО:</strong> визначає переможця та формує намір укласти договір</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ПРАВИЙ ТРЕК: Допорогові закупівлі (прямі / спрощені) -->
+            <div class="rounded-xl border-2 border-fuchsia-200 bg-fuchsia-50/45 p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-fuchsia-200/80">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-fuchsia-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0">Б</span>
+                  <div>
+                    <h3 class="text-sm sm:text-base font-bold text-fuchsia-950 leading-tight">Допорогові закупівлі</h3>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-fuchsia-700">Прямі / спрощені</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 text-[11px] font-bold shrink-0">До порогу</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5 bg-white/90 rounded-lg p-2.5 border border-fuchsia-100">
+                  <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">1</span>
+                  <span><strong>Наш відділ:</strong> збирає КП, моніторить ринок / запитує цінові пропозиції (Prozorro Market або КП)</span>
+                </li>
+                <li class="flex items-start gap-2.5 bg-white/90 rounded-lg p-2.5 border border-fuchsia-100">
+                  <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">2</span>
+                  <span><strong>Наш відділ:</strong> обґрунтовує вибір постачальника (ціна, якість, строки, наявність)</span>
+                </li>
+                <li class="flex items-start gap-2.5 bg-white/90 rounded-lg p-2.5 border border-fuchsia-100">
+                  <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">3</span>
+                  <span><strong>Наш відділ:</strong> готує дані для укладання договору (погодження умов поставки, оплати та специфікації)</span>
+                </li>
+                <li class="flex items-start gap-2.5 bg-white/90 rounded-lg p-2.5 border border-fuchsia-100">
+                  <span class="w-5 h-5 rounded-md bg-fuchsia-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">4</span>
+                  <span><strong>УО / відповідальна особа:</strong> оприлюднює звіт про договір в ЕСЗ (де це вимагається порогом)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Візуальне злиття двох треків у спільний підблок -->
+          <div class="my-2" aria-hidden="true">
+            <div class="hidden lg:flex flex-col items-center">
+              <div class="w-full max-w-2xl grid grid-cols-2">
+                <div class="flex justify-center">
+                  <div class="w-0.5 h-5 bg-violet-400"></div>
+                </div>
+                <div class="flex justify-center">
+                  <div class="w-0.5 h-5 bg-fuchsia-400"></div>
+                </div>
+              </div>
+              <div class="w-1/2 max-w-md h-0.5 bg-gradient-to-r from-violet-400 via-indigo-500 to-fuchsia-400 rounded-full"></div>
+              <div class="w-0.5 h-4 bg-indigo-500"></div>
+              <div class="flow-arrow !border-t-indigo-500"></div>
+            </div>
+            <div class="flex lg:hidden flow-connector">
+              <div class="flow-line !h-5"></div>
+              <div class="flow-arrow"></div>
+            </div>
+          </div>
+
+          <!-- Спільний підблок: Укладання договору -->
+          <div class="rounded-xl bg-indigo-600 text-white p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 pb-2.5 border-b border-white/20">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider shrink-0">Спільний фінал</span>
+                <h3 class="text-base sm:text-lg font-bold leading-snug">Укладання договору</h3>
+              </div>
+              <span class="text-xs font-medium text-indigo-100">Обидва треки сходяться тут</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs sm:text-sm">
+              <div class="rounded-lg bg-white/10 border border-white/15 p-3">
+                <div class="font-bold text-white mb-0.5">1. Погодження</div>
+                <p class="text-indigo-100 leading-snug">Проєкт договору з юристами, фінансами / бухгалтерією та ініціатором</p>
+              </div>
+              <div class="rounded-lg bg-white/10 border border-white/15 p-3">
+                <div class="font-bold text-white mb-0.5">2. Підписання</div>
+                <p class="text-indigo-100 leading-snug">Підписання договору, специфікації та графіку поставок сторонами</p>
+              </div>
+              <div class="rounded-lg bg-white/10 border border-white/15 p-3">
+                <div class="font-bold text-white mb-0.5">3. Реєстрація</div>
+                <p class="text-indigo-100 leading-snug">Внесення в реєстр договорів та оприлюднення в ЕСЗ (за потреби)</p>
+              </div>
+              <div class="rounded-lg bg-white/10 border border-white/15 p-3">
+                <div class="font-bold text-white mb-0.5">4. Передача в роботу</div>
+                <p class="text-indigo-100 leading-snug">Старт контролю поставок і супроводу виконання на Етапі 4</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СТРІЛКА -->
+      <div class="flow-connector my-1.5">
+        <div class="flow-line !h-5"></div>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          (після підписання договору)
+        </div>
+        <div class="flow-line !h-5"></div>
+        <div class="flow-arrow"></div>
+      </div>
+
+      <!-- ================= ЕТАП 4: СУПРОВІД ЧИННИХ ДОГОВОРІВ ТА ПОСТАВОК ================= -->
+      <section class="stage-card bg-white rounded-2xl border-2 border-emerald-200 hover:border-emerald-400 shadow-card hover:shadow-card-hover p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 cursor-pointer" onclick="toggleStage(this.closest('.stage-card'))">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm font-extrabold text-lg">
               4
             </div>
             <div>
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-sky-600">Етап 4 • Облік і прозорість</span>
-              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Фіксація, реєстри та звітність</h2>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-600">Етап 4 • Виконання та контроль</span>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Супровід чинних договорів та поставок</h2>
             </div>
           </div>
           <svg class="chevron-icon w-5 h-5 text-slate-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -618,16 +787,16 @@
 
             <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 flex flex-col justify-between gap-2">
               <p class="text-sm text-slate-800 leading-snug">
-                Реєстр заявок підрозділів, замовлень, строків і статусів поставок
-              </p>
-              <span class="self-start inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-100 text-sky-800">п. 14</span>
+      <!-- ================= ЕТАП 5: ФІКСАЦІЯ, РЕЄСТРИ ТА ЗВІТНІСТЬ ================= -->
+      <section class="stage-card bg-white rounded-2xl border-2 border-sky-200 hover:border-sky-400 shadow-card hover:shadow-card-hover p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 cursor-pointer" onclick="toggleStage(this.closest('.stage-card'))">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm font-extrabold text-lg">
+              5
             </div>
-
-            <div class="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5 flex flex-col justify-between gap-2">
-              <p class="text-sm text-slate-800 leading-snug">
-                Періодична звітність та інформування керівництва про стан МТЗ
-              </p>
-              <span class="self-start inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-100 text-sky-800">п. 9, 14</span>
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-sky-600">Етап 5 • Облік і прозорість</span>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Фіксація, реєстри та звітність</h2>
             </div>
           </div>
         </div>
@@ -641,15 +810,7 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
               </svg>
-            </div>
-            <h2 class="text-base sm:text-lg font-bold text-rose-950 uppercase tracking-wide">
-              Межа відповідальності Відділу
-            </h2>
-          </div>
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-200/80 text-rose-900">п. 15</span>
-        </div>
-
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-[15px] text-rose-950">
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm sm:text-[15px] text-rose-950">
           <li class="flex items-start gap-2.5 bg-white/85 rounded-xl p-3.5 border border-rose-200/80">
             <span class="text-rose-600 font-extrabold text-base leading-none mt-0.5">✗</span>
             <span><strong>НЕ приймає ТМЦ</strong> (замість визначених комісій чи матеріально відповідальних осіб)</span>
@@ -657,6 +818,14 @@
           <li class="flex items-start gap-2.5 bg-white/85 rounded-xl p-3.5 border border-rose-200/80">
             <span class="text-rose-600 font-extrabold text-base leading-none mt-0.5">✗</span>
             <span><strong>НЕ веде бухоблік</strong>, НЕ оприбутковує, НЕ списує, НЕ інвентаризує майно</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-white/85 rounded-xl p-3.5 border border-rose-200/80">
+            <span class="text-rose-600 font-extrabold text-base leading-none mt-0.5">✗</span>
+            <span><strong>НЕ формує початкові технічні вимоги</strong> замість підрозділу-ініціатора</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-white/85 rounded-xl p-3.5 border border-rose-200/80">
+            <span class="text-rose-600 font-extrabold text-base leading-none mt-0.5">✗</span>
+            <span><strong>НЕ готує ТД</strong>, НЕ проводить торги та НЕ оприлюднює в Prozorro / ЕСЗ <em>(зона УО / тендерного відділу)</em></span>
           </li>
         </ul>
       </section>
